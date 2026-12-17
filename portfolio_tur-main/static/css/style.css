@@ -15,10 +15,9 @@ body {
   font-size: 16px;
   line-height: 20px;
   letter-spacing: 0.2em;
-  background: 
-  background linear-gradient(180deg, #819E94 0%, rgba(57, 38, 87, 0.8) 100%);
-  color #ffffff
-
+  background: linear-gradient(180deg, #4B81A6 0%,  #749EC0 100%);
+  color: #D9E5EB;
+}
 
 h1,
 h2,
@@ -77,7 +76,7 @@ ul {
   width: 55%;
   height: 3px;
   bottom: -12px;
-  background: #a178b9;
+  background: #EBB841;
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
 }
 
@@ -101,7 +100,7 @@ ul {
   letter-spacing: 0.3em;
   font-size: 70px;
   text-align: center;
-  color: #a178b9;
+  color: #ACBBC6;
   line-height: 1;
   text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
 }
@@ -302,7 +301,7 @@ ul {
 .form__input {
   width: 100%;
   font: inherit;
-  background: #BCA898;
+  background: #392657;
   border: 2px solid #a178b9;
   color: #fff;
   padding: 15px;
@@ -325,9 +324,10 @@ ul {
   font: inherit;
   font-weight: 800;
   color: #fff;
-  background: linear-gradient(111.97deg, #BCA898 35.63%, rgba(188, 168, 152, 0) 150.16%);
+  background: linear-gradient(111.97deg, #CC8BF2 35.63%, rgba(204, 139, 242, 0) 150.16%);
   filter: drop-shadow(5px 5px 4px rgba(0, 0, 0, 0.25));
   padding: 15px 30px;
   border-radius: 20px;
   border: none;
   cursor: pointer;
+  }
