@@ -9,8 +9,117 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <link rel="stylesheet" href="../static/css/style.css" />
     <title>Portföy</title>
+    </style>
+   <style>
+html {
+    background-color: #749EC0;
+}
+
+body {
+    background-color: #749EC0;
+    color: black;
+    transition: 0.3s;
+}
+
+html.dark,
+html.dark body {
+    background-color: #121212 !important;
+    color: white !important;
+}
+
+html.dark .header,
+html.dark .main,
+html.dark section,
+html.dark footer,
+html.dark .main-nav,
+html.dark .info-block,
+html.dark .skill,
+html.dark .project {
+    background-color: #121212 !important;
+    background-image: none !important;
+    color: white !important;
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark p,
+html.dark span,
+html.dark a {
+    color: white !important;
+}
+
+html.dark input,
+html.dark textarea {
+    background-color: #303030 !important;
+    color: white !important;
+}
+html:has(body.dark) {
+    background: #121212 !important;
+}
+
+html:has(body.dark) body {
+    background: #121212 !important;
+}
+
+html:has(body.dark) body::before,
+html:has(body.dark) body::after {
+    background-color: #121212 !important;
+}
+#temaButonu {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+
+    background: linear-gradient(135deg, #4B81A6, #111827);
+    color: white;
+    border: 2px solid #4B81A6;
+    border-radius: 50px;
+
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 0 15px #4B81A6;
+    transition: all 0.3s ease;
+}
+
+#temaButonu:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #4B81A6;
+}
+
+</style>
   </head>
+  <script>
+      function karanlikMod() {
+          document.body.classList.toggle("dark");
+      }
+  </script>
+<script>
+function karanlikMod() {
+    document.documentElement.classList.toggle("dark");
+    document.body.classList.toggle("dark");
+
+    const aktif = document.documentElement.classList.contains("dark");
+    const buton = document.getElementById("temaButonu");
+
+    if (buton) {
+        buton.textContent = aktif
+            ? "☀️ Aydınlık Mod"
+            : "🌙 Karanlık Mod";
+    }
+}
+</script>
+
+
   <body>
+  <button id="temaButonu" type="button" onclick="karanlikMod()">
+      🌙 Karanlık Mod
+  </button>
+
     <header class="header">
       <nav class="header__nav main-nav">
         <ul class="main-nav__list main-list">
@@ -18,10 +127,10 @@
             <a class="list-item__link" href="#home">HOME</a>
           </li>
           <li class="main-list__item list-item">
-            <a class="list-item__link" href="#about">ABOUT</a>
+            <a class="list-item__link" href="#about">ÜBER MICH</a>
           </li>
           <li class="main-list__item list-item">
-            <a class="list-item__link" href="#skills">MY SKILLS</a>
+            <a class="list-item__link" href="#skills">MEINE ERFOLGE</a>
           </li>
         </ul>
       </nav>
@@ -29,17 +138,15 @@
     <main class="main">
       <!-- Önizleme bölümü -->
       <section class="main__home home" id="home">
-        <h1 class="home__title">NAME SURNAME</h1>
+        <h1 class="home__title">AHMET BARIŞ ARPALIK</h1>
         <p class="home__subtitle">WEB-DEVELOPER, PYTHON PROGRAMMER</p>
       </section>
       <!-- Hakkımda bölümü -->
       <section class="main__about about" id="about">
-        <h2 class="about__title">ABOUT ME</h2>
+        <h2 class="about__title">ÜBER MICH</h2>
         <div class="about__info info-block">
           <p class="info-block__text">
-            Inform about me Inform about me Inform about me Inform about me
-            Inform about me Inform about me Inform about me Inform about me
-            Inform about me
+            Sehr geehrter Besucher, mein Name ist Ahmet Barış Arpalık. Ich bin Jahrgang 2014, besuche die 7. Klasse und bin schulisch sehr erfolgreich. Zudem bin ich als Softwareentwickler tätig; ich habe bereits verschiedene Projekte in Scratch und Python umgesetzt und damit erste Plätze belegt.
           </p>
           <img
             class="info-block__img"
@@ -52,7 +159,7 @@
       </section>
       <!-- Beceriler bölümü -->
       <section class="main__skills skills" id="skills">
-        <h2 class="skills__title">MY SKILLS</h2>
+        <h2 class="skills__title">MEINE ERFOLGE</h2>
         <form action="/" method="POST">
           <ul class="skills__list skills-list">
             <li class="skills-list__skill skill">
@@ -63,7 +170,7 @@
                 width="150"
                 height="150"
               />
-              <span class="skill__info">Skill info</span>
+              <span class="skill__info">KENNTNISSE UND FÄHIGKEITEN</span>
               <input class="skill__button" type="submit" name="button_python" value="SHOW PROJECT">
             </li>
             <li class="skills-list__skill skill">
@@ -74,7 +181,7 @@
                 width="150"
                 height="150"
               />
-              <span class="skill__info">Skill info</span>
+              <span class="skill__info">KENNTNISSE UND FÄHIGKEITEN</span>
               <input class="skill__button" type="submit" name="button_discord" value="SHOW PROJECT">
             </li>
             <li class="skills-list__skill skill">
@@ -85,7 +192,7 @@
                 width="150"
                 height="150"
               />
-              <span class="skill__info">Skill info</span>
+              <span class="skill__info">KENNTNISSE UND FÄHIGKEITEN</span>
               <input class="skill__button" type="submit" name="button_html" value="SHOW PROJECT">
             </li>
             <li class="skills-list__skill skill">
@@ -96,7 +203,7 @@
                 width="150"
                 height="150"
               />
-              <span class="skill__info">Skill info</span>
+              <span class="skill__info">KENNTNISSE UND FÄHIGKEITEN</span>
               <input class="skill__button" type="submit" name="button_db" value="SHOW PROJECT">
             </li>
           </ul>
@@ -104,7 +211,24 @@
         {% if button_python%}
           <div class="skills__project project" id="project">
               <img class="project__img" src="../static/img/python-project.png" alt="project" width="500">
-              <a class="project__link" href="">GitHub'da aç</a>
+              <a class="project__link" href="https://github.com/GitKodland/portfolio_tur">Auf GitHub öffnen</a>
+          </div>
+          {% elif button_discord %}
+          <div class="skills__project project" id="project">
+              <img class="project__img" src="../static/img/discord.png" alt="project" width="500">
+              <a class="project__link" href="https://github.com/GitKodland/portfolio_tur">Auf GitHub öffnen</a>
+          </div>
+          </div>
+          {% elif button_html %}
+          <div class="skills__project project" id="project">
+              <img class="project__img" src="../static/img/html.png" alt="project" width="500">
+              <a class="project__link" href="https://github.com/GitKodland/portfolio_tur">Auf GitHub öffnen</a>
+          </div>
+          </div>
+          {% elif button_db %}
+          <div class="skills__project project" id="project">
+              <img class="project__img" src="../static/img/db.webp" alt="project" width="500">
+              <a class="project__link" href="https://github.com/GitKodland/portfolio_tur">Auf GitHub öffnen</a>
           </div>
         {% endif %}
       </section>
@@ -121,10 +245,61 @@
           <button class="form__button" type="submit">SEND</button>
         </form>
       </section>
+    <div class="hava-karti-dis" style="display: flex; flex-direction: column; align-items: center; margin: 36px auto; padding: 0 16px;">
+  <button
+    type="button"
+    onclick="const k = document.getElementById('weather'); k.style.display = (k.style.display === 'none' || !k.style.display) ? 'block' : 'none';"
+    style="padding: 12px 24px; border-radius: 999px; border: none; background-color: #111827; color: #ffffff; font-weight: 700; cursor: pointer; margin-bottom: 18px;"
+  >
+    🌤️ Hava Durumunu Göster / Gizle
+  </button>
+
+  <section class="main__weather minimal-hava-karti" id="weather" style="display: none; width: 100%; max-width: 380px; margin: 0; padding: 32px 28px; border-radius: 28px; background-color: #ffffff; color: #111827; box-shadow: 0 18px 40px rgba(17, 24, 39, 0.14); border: 1px solid rgba(17, 24, 39, 0.08); box-sizing: border-box;">
+    <div class="minimal-hava-ust" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+      <span class="minimal-hava-sehir" style="font-size: 18px; font-weight: 700; color: #111827;">Şanlıurfa</span>
+      <span class="minimal-hava-tarih" style="font-size: 13px; color: #6b7280;">17 Ara 2026</span>
+    </div>
+    <div class="minimal-hava-orta" style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; margin-bottom: 20px; border-bottom: 1px solid rgba(17, 24, 39, 0.1);">
+      <div class="minimal-hava-derece" style="font-size: 56px; font-weight: 300; line-height: 1; color: #111827;">14°</div>
+      <div class="minimal-hava-durum-grup" style="text-align: right;">
+        <span class="minimal-hava-ikon" style="font-size: 34px; line-height: 1.1; display: block; margin-bottom: 4px;">⛅</span>
+        <p class="minimal-hava-durum" style="font-size: 14px; font-weight: 500; color: #374151; margin: 0;">Parçalı Bulutlu</p>
+      </div>
+    </div>
+    <div class="minimal-hava-alt" style="display: flex; justify-content: space-between; gap: 12px; font-size: 13px;">
+      <div class="minimal-hava-veri" style="display: flex; flex-direction: column; gap: 2px;">
+        <span class="minimal-hava-etiket" style="font-size: 11px; text-transform: uppercase; color: #6b7280;">Hissedilen</span>
+        <span class="minimal-hava-deger" style="font-size: 14px; font-weight: 600; color: #111827;">13°</span>
+      </div>
+      <div class="minimal-hava-veri" style="display: flex; flex-direction: column; gap: 2px;">
+        <span class="minimal-hava-etiket" style="font-size: 11px; text-transform: uppercase; color: #6b7280;">Nem</span>
+        <span class="minimal-hava-deger" style="font-size: 14px; font-weight: 600; color: #111827;">%48</span>
+      </div>
+      <div class="minimal-hava-veri" style="display: flex; flex-direction: column; gap: 2px;">
+        <span class="minimal-hava-etiket" style="font-size: 11px; text-transform: uppercase; color: #6b7280;">Rüzgar</span>
+        <span class="minimal-hava-deger" style="font-size: 14px; font-weight: 600; color: #111827;">11 km/s</span>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- Geri bildirim formu -->
+      <section class="main__feedback feedback" id="feedback">
+        <h2 class="feedback__title">FEEDBACK</h2>
+        <form action="" method="POST" class="feedback__form form">
+          <label for="email">
+            <input type="email" class="form__input" name="email" id="email" placeholder="Введите E-mail" required />
+          </label>
+          <label for="text">
+            <textarea name="text" class="form__input" id="text" cols="70" rows="10" required placeholder="Comment"></textarea>
+          </label>
+          <button class="form__button" type="submit">SEND</button>
+        </form>
+      </section>
+      <!-- BURAYA YAPIŞTIR (</main> kapanmadan hemen önce) -->
+    </main>
     </main>
     <!-- Sosyal medya bağlantıları için bir alt bilgi -->
     <footer>
-
     </footer>
   </body>
 </html>
